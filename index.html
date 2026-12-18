@@ -431,42 +431,42 @@
 /* PRECOMPILED_TW_END */
 
     :root {
-      --bg-primary: #111312;
-      --bg-secondary: #161918;
+      --bg-primary: #0E100F;
+      --bg-secondary: #151918;
       --bg-surface: #1A1F1D;
       --bg-surface-elevated: #202724;
       --bg-teal-deep: #112629;
-      --text-primary: #F2F5F3;
-      --text-secondary: #98A39B;
-      --text-muted: #647068;
+      --text-primary: #F4F7F5;
+      --text-secondary: #A3B0A8;
+      --text-muted: #6C7870;
       --accent-primary: #C8FF00;
       --accent-hover: #D9FF42;
       --accent-dim: rgba(200, 255, 0, 0.14);
-      --border-hud: #6E7B73;
-      --border-subtle: rgba(152, 163, 155, 0.22);
-      --shadow-hud: 0 20px 50px rgba(0, 0, 0, 0.65);
+      --border-hud: rgba(152, 163, 155, 0.24);
+      --border-subtle: rgba(152, 163, 155, 0.16);
+      --shadow-hud: 0 22px 55px rgba(0, 0, 0, 0.68);
       --radius-sharp: 2px;
       --font-display: 'Syne', 'Chakra Petch', sans-serif;
       --font-tech: 'Chakra Petch', sans-serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --duration-fast: 180ms;
+      --duration-fast: 190ms;
       --duration-normal: 380ms;
-      --duration-reveal: 650ms;
+      --duration-reveal: 720ms;
 
       /* Responsive Typography Tokens */
-      --fs-hero: clamp(1.65rem, 5.6vw, 3.75rem);
-      --lh-hero: 1.06;
-      --ls-hero: 0.025em;
+      --fs-hero: clamp(1.7rem, 5.4vw, 3.85rem);
+      --lh-hero: 1.04;
+      --ls-hero: 0.015em;
 
-      --fs-section-h2: clamp(1.325rem, 4.2vw, 2.25rem);
-      --lh-section-h2: 1.14;
-      --ls-section-h2: 0.03em;
+      --fs-section-h2: clamp(1.35rem, 4vw, 2.25rem);
+      --lh-section-h2: 1.12;
+      --ls-section-h2: 0.022em;
 
-      --fs-card-h3: clamp(1.05rem, 3.2vw, 1.3rem);
+      --fs-card-h3: clamp(1.05rem, 3vw, 1.25rem);
       --lh-card-h3: 1.24;
-      --ls-card-h3: 0.025em;
+      --ls-card-h3: 0.02em;
 
       --fs-body-lg: clamp(0.9375rem, 2.1vw, 1.125rem);
       --fs-body: clamp(0.875rem, 1.9vw, 0.96875rem);
@@ -650,7 +650,7 @@
 
     /* Reference Chamfered CTA Button (XOTC signature clipped polygon button) */
     .btn-chamfer-lime {
-      background-color: var(--accent-primary);
+      background: linear-gradient(135deg, #D3FF33 0%, #C8FF00 55%, #B4EA00 100%);
       color: #0D0F0E;
       font-family: var(--font-tech);
       font-weight: 700;
@@ -662,8 +662,10 @@
       clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
       transition: transform var(--duration-fast) var(--ease-out-expo),
                   background-color var(--duration-fast) ease,
-                  box-shadow var(--duration-fast) ease;
+                  box-shadow var(--duration-fast) ease,
+                  filter var(--duration-fast) ease;
       position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -673,9 +675,37 @@
       cursor: pointer;
     }
 
+    .btn-chamfer-lime::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -65%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: skewX(-22deg);
+      animation: btnSheen 4.8s var(--ease-out-expo) infinite;
+      pointer-events: none;
+    }
+
+    @keyframes btnSheen {
+      0%, 62% {
+        left: -65%;
+        opacity: 0;
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        left: 135%;
+        opacity: 0;
+      }
+    }
+
     .btn-chamfer-lime:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
+      background: linear-gradient(135deg, #E2FF6B 0%, #D9FF42 100%);
+      box-shadow: 0 0 28px rgba(200, 255, 0, 0.34);
+      transform: translateY(-2px);
     }
 
     .btn-chamfer-lime:active {
@@ -689,9 +719,10 @@
 
     /* Secondary Chamfered Outline Button */
     .btn-chamfer-outline {
-      background-color: rgba(22, 25, 24, 0.85);
+      background-color: rgba(22, 26, 24, 0.78);
+      backdrop-filter: blur(8px);
       color: var(--text-primary);
-      border: 1px solid var(--border-hud);
+      border: 1px solid rgba(152, 163, 155, 0.32);
       font-family: var(--font-tech);
       font-weight: 600;
       font-size: var(--fs-cta);
@@ -703,6 +734,7 @@
       transition: border-color var(--duration-fast) ease,
                   color var(--duration-fast) ease,
                   background-color var(--duration-fast) ease,
+                  box-shadow var(--duration-fast) ease,
                   transform var(--duration-fast) var(--ease-out-expo);
       display: inline-flex;
       align-items: center;
@@ -716,8 +748,9 @@
     .btn-chamfer-outline:hover {
       border-color: var(--accent-primary);
       color: var(--accent-primary);
-      background-color: rgba(200, 255, 0, 0.06);
-      transform: translateY(-1px);
+      background-color: rgba(200, 255, 0, 0.08);
+      box-shadow: 0 0 20px rgba(200, 255, 0, 0.12);
+      transform: translateY(-2px);
     }
 
     .btn-chamfer-outline:active {
@@ -731,14 +764,21 @@
 
     /* Chamfered HUD Cards & Panels */
     .hud-box {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-hud);
+      background: linear-gradient(165deg, rgba(24, 29, 27, 0.94) 0%, rgba(16, 19, 18, 0.98) 100%);
+      border: 1px solid rgba(152, 163, 155, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 10px 30px rgba(0, 0, 0, 0.32);
       position: relative;
-      transition: border-color var(--duration-normal) ease, transform var(--duration-normal) var(--ease-out-expo);
+      transition: border-color var(--duration-normal) ease,
+                  transform var(--duration-normal) var(--ease-out-expo),
+                  box-shadow var(--duration-normal) ease;
     }
 
     .hud-box-interactive:hover {
-      border-color: rgba(200, 255, 0, 0.65);
+      border-color: rgba(200, 255, 0, 0.58);
+      transform: translateY(-3px);
+      box-shadow: inset 0 1px 0 rgba(200, 255, 0, 0.14),
+                  0 18px 40px rgba(0, 0, 0, 0.5),
+                  0 0 24px rgba(200, 255, 0, 0.08);
     }
 
     /* Dot-matrix accent block from XOTC reference */
@@ -894,6 +934,75 @@
       100% {
         transform: translateX(-50%);
       }
+    }
+
+    /* Modern Subtle Ambient Motion Enhancements */
+    @keyframes heroMonolithFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .hero-monolith-float {
+      animation: heroMonolithFloat 5.5s ease-in-out infinite;
+    }
+
+    @keyframes waveformPulse {
+      0%, 100% {
+        transform: scaleY(1);
+        opacity: 0.92;
+      }
+      50% {
+        transform: scaleY(0.76);
+        opacity: 1;
+      }
+    }
+
+    .wave-bar-live {
+      transform-origin: bottom;
+      animation: waveformPulse 2.4s ease-in-out infinite;
+    }
+
+    .wave-bar-live:nth-child(2n) { animation-delay: 0.35s; }
+    .wave-bar-live:nth-child(3n) { animation-delay: 0.75s; }
+
+    @keyframes offerBadgeGlow {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(200, 255, 0, 0.16);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(200, 255, 0, 0.34);
+      }
+    }
+
+    .offer-tag-glow {
+      animation: offerBadgeGlow 3.2s ease-in-out infinite;
+    }
+
+    /* Tactile Corner Brackets on Featured Surfaces */
+    .hud-corner-accents::before,
+    .hud-corner-accents::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: rgba(200, 255, 0, 0.7);
+      pointer-events: none;
+    }
+    .hud-corner-accents::before {
+      top: -1px;
+      left: -1px;
+      border-top-width: 2px;
+      border-left-width: 2px;
+    }
+    .hud-corner-accents::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom-width: 2px;
+      border-right-width: 2px;
     }
 
     /* Scroll Reveal System — Content remains visible if JS fails */
@@ -1122,30 +1231,30 @@
         transform: none !important;
         animation: none !important;
       }
+      .hero-monolith-float,
+      .wave-bar-live,
+      .offer-tag-glow,
+      .btn-chamfer-lime::after {
+        animation: none !important;
+      }
     }
   </style>
 </head>
 <body class="bg-tactical-grid selection:bg-[#C8FF00] selection:text-[#111312]">
 
-  <!-- WHOP IFRAME & DEVELOPER TELEMETRY TOP BAR -->
-  <div id="whop-dev-bar" class="bg-[#0B0D0C] border-b border-[#262E2A] px-3 sm:px-4 py-2 text-xs font-mono-code">
+  <!-- CREATOR EXCLUSIVE OFFER ANNOUNCEMENT BAR -->
+  <div id="creator-offer-bar" class="bg-[#0B0D0C]/95 border-b border-[#C8FF00]/25 px-3 sm:px-6 py-2 text-xs font-mono-code backdrop-blur-md">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="inline-block w-2 h-2 rounded-full bg-[#C8FF00] shrink-0" aria-hidden="true"></span>
-        <span class="text-[#98A39B] text-[11px] truncate">WHOP PORTAL READY</span>
-        <span id="iframe-status-badge" class="hidden sm:inline-block px-1.5 py-0.5 bg-[#161E19] text-[#C8FF00] border border-[#C8FF00]/30 rounded text-[10px]">CSP: frame-ancestors whop.com</span>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-block w-2 h-2 rounded-full bg-[#C8FF00] shrink-0 animate-pulse" aria-hidden="true"></span>
+        <span class="text-[#C8FF00] font-bold text-[11px] tracking-[0.06em] truncate">EXCLUSIVE OFFER · NEXCLIP FOR $1 LIFETIME!</span>
+        <span class="hidden md:inline-block px-2 py-0.5 bg-[#161E19] text-[#D8E0DA] border border-[#C8FF00]/25 text-[10px]">100% LOCAL &amp; OFFLINE · ZERO SUBSCRIPTIONS</span>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5">
-        <div class="hidden md:flex items-center gap-1.5" role="group" aria-label="Viewport Simulator">
-          <span class="text-[#647068] text-[11px] mr-0.5">Preview:</span>
-          <button type="button" data-viewport="full" class="vp-btn px-2 py-1 rounded bg-[#C8FF00] text-[#111312] font-semibold text-[11px] transition-colors">100% Full</button>
-          <button type="button" data-viewport="whop-960" class="vp-btn px-2 py-1 rounded bg-[#161918] text-[#98A39B] hover:text-white border border-[#2E3833] text-[11px] transition-colors">Whop Portal (960px)</button>
-          <button type="button" data-viewport="whop-680" class="vp-btn px-2 py-1 rounded bg-[#161918] text-[#98A39B] hover:text-white border border-[#2E3833] text-[11px] transition-colors">Narrow Iframe (680px)</button>
-          <button type="button" data-viewport="mobile-390" class="vp-btn px-2 py-1 rounded bg-[#161918] text-[#98A39B] hover:text-white border border-[#2E3833] text-[11px] transition-colors">Mobile (390px)</button>
-        </div>
-        <button type="button" id="open-whop-config-btn" class="px-2.5 py-1 rounded bg-[#1A2420] text-[#C8FF00] border border-[#C8FF00]/40 hover:bg-[#C8FF00]/15 text-[11px] font-medium transition-colors">
-          Download Link &amp; Portal Info
-        </button>
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="hidden sm:inline text-[#A3B0A8] text-[10px] tracking-wider">WINDOWS 10 / 11 (64-BIT)</span>
+        <a href="#system-requirements" class="px-2.5 py-1 bg-[#161E19] text-[#C8FF00] border border-[#C8FF00]/45 hover:bg-[#C8FF00] hover:text-[#111312] text-[10px] sm:text-[11px] font-bold tracking-wider uppercase transition-colors">
+          GET $1 LIFETIME →
+        </a>
       </div>
     </div>
   </div>
@@ -1160,7 +1269,7 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-8 sm:pb-10">
 
       <!-- OUTER CHAMFERED HERO FRAME -->
-      <div class="relative border border-[#7A877F] bg-[#111312] shadow-2xl">
+      <div class="relative border border-[#7A877F]/70 bg-[#111312] shadow-[0_25px_70px_rgba(0,0,0,0.75)]">
 
         <!-- Top Center Step-Notch Detail -->
         <div class="hidden lg:block absolute top-0 left-1/2 -translate-x-1/2 w-[38%] h-4 bg-[#111312] border-b border-l border-r border-[#7A877F] z-20 pointer-events-none"
@@ -1196,11 +1305,11 @@
         </div>
 
         <!-- SECTION A — NAVIGATION BAR -->
-        <header class="relative z-30 border-b border-[#7A877F]/40 bg-[#111312]/95 backdrop-blur-sm">
-          <nav class="px-3.5 sm:px-7 py-3 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4" aria-label="Primary Navigation">
+        <header class="relative z-30 border-b border-[#7A877F]/30 bg-[#111312]/90 backdrop-blur-md">
+          <nav class="px-4 sm:px-8 py-3.5 sm:py-4 flex items-center justify-between gap-2 sm:gap-4" aria-label="Primary Navigation">
             <!-- NEXCLIP Wordmark -->
-            <a href="#hero" class="animate-wordmark flex items-center gap-2 sm:gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF00] shrink-0">
-              <span class="inline-flex items-center justify-center w-6 h-6 border border-[#C8FF00] bg-[#C8FF00]/10 text-[#C8FF00] font-mono-code text-xs font-bold shrink-0">
+            <a href="#hero" class="animate-wordmark flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF00] shrink-0">
+              <span class="inline-flex items-center justify-center w-7 h-7 border border-[#C8FF00] bg-[#C8FF00]/12 text-[#C8FF00] font-mono-code text-xs font-bold shrink-0 shadow-[0_0_12px_rgba(200,255,0,0.2)]">
                 NC
               </span>
               <span class="font-display-wide text-base sm:text-xl font-extrabold tracking-[0.12em] text-white group-hover:text-[#C8FF00] transition-colors">
@@ -1209,12 +1318,12 @@
             </a>
 
             <!-- Desktop Navigation Links -->
-            <div class="desktop-nav-links hidden lg:flex items-center gap-3.5 xl:gap-5 text-[11px] xl:text-xs font-tech-wide tracking-wide text-[#98A39B]">
+            <div class="desktop-nav-links hidden lg:flex items-center gap-4 xl:gap-6 text-[11px] xl:text-xs font-tech-wide tracking-wide text-[#A3B0A8]">
               <a href="#target-audience" class="hover:text-[#C8FF00] transition-colors py-1 whitespace-nowrap">Who It's For</a>
               <a href="#why-cliplab" class="hover:text-[#C8FF00] transition-colors py-1 whitespace-nowrap">Why NEXCLIP</a>
-              <a href="#features" class="hover:text-[#C8FF00] transition-colors py-1 whitespace-nowrap">Flagship Features</a>
-              <a href="#installation-guide" class="hover:text-[#C8FF00] transition-colors py-1 whitespace-nowrap">How It Works</a>
               <a href="#package-contents" class="hover:text-[#C8FF00] transition-colors py-1 whitespace-nowrap">Package Contents</a>
+              <a href="#installation-guide" class="hover:text-[#C8FF00] transition-colors py-1 whitespace-nowrap">How It Works</a>
+              <a href="#features" class="hover:text-[#C8FF00] transition-colors py-1 whitespace-nowrap">Flagship Features</a>
               <a href="#system-requirements" class="hover:text-[#C8FF00] transition-colors py-1 whitespace-nowrap">Specifications</a>
               <a href="#faq" class="hover:text-[#C8FF00] transition-colors py-1 whitespace-nowrap">FAQ</a>
             </div>
@@ -1250,24 +1359,28 @@
                 <span>02 · Why NEXCLIP (The Core Advantage)</span>
                 <span class="text-[#C8FF00] text-xs">→</span>
               </a>
-              <a href="#features" class="mobile-nav-link py-2.5 px-2 hover:text-[#C8FF00] hover:bg-[#1A1F1D] border-b border-[#232B27] flex items-center justify-between">
-                <span>03 · Flagship Features</span>
+              <a href="#package-contents" class="mobile-nav-link py-2.5 px-2 hover:text-[#C8FF00] hover:bg-[#1A1F1D] border-b border-[#232B27] flex items-center justify-between">
+                <span>03 · What You Get (Package Contents)</span>
                 <span class="text-[#C8FF00] text-xs">→</span>
               </a>
               <a href="#installation-guide" class="mobile-nav-link py-2.5 px-2 hover:text-[#C8FF00] hover:bg-[#1A1F1D] border-b border-[#232B27] flex items-center justify-between">
                 <span>04 · How It Works (4 Steps)</span>
                 <span class="text-[#C8FF00] text-xs">→</span>
               </a>
-              <a href="#package-contents" class="mobile-nav-link py-2.5 px-2 hover:text-[#C8FF00] hover:bg-[#1A1F1D] border-b border-[#232B27] flex items-center justify-between">
-                <span>05 · What You Get (Package Contents)</span>
+              <a href="#product-demo" class="mobile-nav-link py-2.5 px-2 hover:text-[#C8FF00] hover:bg-[#1A1F1D] border-b border-[#232B27] flex items-center justify-between">
+                <span>05 · Studio Workspace</span>
+                <span class="text-[#C8FF00] text-xs">→</span>
+              </a>
+              <a href="#features" class="mobile-nav-link py-2.5 px-2 hover:text-[#C8FF00] hover:bg-[#1A1F1D] border-b border-[#232B27] flex items-center justify-between">
+                <span>06 · Flagship Features</span>
                 <span class="text-[#C8FF00] text-xs">→</span>
               </a>
               <a href="#system-requirements" class="mobile-nav-link py-2.5 px-2 hover:text-[#C8FF00] hover:bg-[#1A1F1D] border-b border-[#232B27] flex items-center justify-between">
-                <span>06 · System Requirements &amp; Recommendations</span>
+                <span>07 · System Requirements &amp; Recommendations</span>
                 <span class="text-[#C8FF00] text-xs">→</span>
               </a>
               <a href="#faq" class="mobile-nav-link py-2.5 px-2 hover:text-[#C8FF00] hover:bg-[#1A1F1D] flex items-center justify-between">
-                <span>07 · Frequently Asked Questions (FAQ)</span>
+                <span>08 · Frequently Asked Questions (FAQ)</span>
                 <span class="text-[#C8FF00] text-xs">→</span>
               </a>
             </div>
@@ -1302,15 +1415,17 @@
 
             <!-- Perspective NEXCLIP Architectural Sign on the Citadel Facade -->
             <div class="animate-hero-visual absolute inset-0 flex items-center justify-center pointer-events-none px-4 pb-8 sm:pb-6">
-              <div class="relative flex flex-col items-center max-w-full">
+              <div class="hero-monolith-float relative flex flex-col items-center max-w-full">
+                <!-- Subtle radial lime aura behind monolith -->
+                <div class="absolute -inset-6 bg-[radial-gradient(ellipse_at_center,rgba(200,255,0,0.18)_0%,rgba(200,255,0,0)_70%)] blur-md pointer-events-none" aria-hidden="true"></div>
                 <!-- Perspective Monolith Badge -->
-                <div class="px-4 sm:px-5 py-1.5 sm:py-2 bg-[#112629]/90 border border-[#C8FF00]/75 shadow-[0_0_35px_rgba(200,255,0,0.3)] backdrop-blur-sm"
+                <div class="relative px-4 sm:px-5 py-1.5 sm:py-2 bg-[#112629]/90 border border-[#C8FF00]/80 shadow-[0_0_40px_rgba(200,255,0,0.34),inset_0_1px_0_rgba(200,255,0,0.35)] backdrop-blur-sm"
                      style="transform: perspective(500px) rotateY(-12deg) skewY(5deg);">
-                  <span class="hero-signboard-text font-display-wide text-lg sm:text-3xl font-extrabold tracking-[0.16em] text-[#C8FF00] drop-shadow-[0_0_10px_rgba(200,255,0,0.65)]">
+                  <span class="hero-signboard-text font-display-wide text-lg sm:text-3xl font-extrabold tracking-[0.16em] text-[#C8FF00] drop-shadow-[0_0_12px_rgba(200,255,0,0.7)]">
                     NEXCLIP
                   </span>
                 </div>
-                <span class="hero-marquee-card mt-2 py-0.5 bg-[#111312]/90 border border-[#7A877F]/60 font-mono-code text-[10px] text-[#D8E0DA] tracking-wider uppercase max-w-[92vw]">
+                <span class="hero-marquee-card relative mt-2.5 py-0.5 bg-[#111312]/90 border border-[#7A877F]/60 font-mono-code text-[10px] text-[#D8E0DA] tracking-wider uppercase max-w-[92vw] shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
                   <span class="hero-marquee-track">
                     <span class="hero-marquee-group">
                       <span>WINDOWS DESKTOP APPLICATION · CUSTOMER PACKAGE</span>
@@ -1340,7 +1455,7 @@
             <div class="max-w-4xl">
               <!-- Exclusive Offer HUD Tag -->
               <div class="animate-headline-1 mb-3 flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-2 px-3 py-1 bg-[#161E19] border border-[#C8FF00] text-[#C8FF00] font-mono-code text-[11px] sm:text-xs font-bold tracking-[0.08em] uppercase shadow-[0_0_20px_rgba(200,255,0,0.18)]">
+                <span class="offer-tag-glow inline-flex items-center gap-2 px-3 py-1 bg-[#161E19]/90 border border-[#C8FF00]/85 text-[#C8FF00] font-mono-code text-[11px] sm:text-xs font-bold tracking-[0.08em] uppercase">
                   <span class="w-2 h-2 rounded-full bg-[#C8FF00] shrink-0 animate-pulse"></span>
                   <span>EXCLUSIVE OFFER · NEXCLIP FOR $1 LIFETIME!</span>
                 </span>
@@ -1416,9 +1531,14 @@
         <!-- Audience 1 -->
         <article class="card-pad hud-box hud-box-interactive p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 typo-label-badge text-[#C8FF00] mb-3">
+            <div class="flex items-center justify-between gap-2 typo-label-badge text-[#C8FF00] mb-3.5">
               <span>// CREATOR PROFILE 01</span>
-              <span class="text-base">🎙️</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 border border-[#C8FF00]/35 bg-[#C8FF00]/10 text-[#C8FF00] shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
+                </svg>
+              </span>
             </div>
             <h3 class="typo-card-title text-white mb-2">PODCASTERS &amp; INTERVIEWERS</h3>
             <p class="typo-body-copy text-[#98A39B]">
@@ -1433,9 +1553,14 @@
         <!-- Audience 2 -->
         <article class="card-pad hud-box hud-box-interactive p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 typo-label-badge text-[#C8FF00] mb-3">
+            <div class="flex items-center justify-between gap-2 typo-label-badge text-[#C8FF00] mb-3.5">
               <span>// CREATOR PROFILE 02</span>
-              <span class="text-base">📱</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 border border-[#C8FF00]/35 bg-[#C8FF00]/10 text-[#C8FF00] shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                  <rect x="7" y="2" width="10" height="20" rx="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 18h2M10 9l4 2.5L10 14V9z" />
+                </svg>
+              </span>
             </div>
             <h3 class="typo-card-title text-white mb-2">SHORT-FORM CONTENT CREATORS</h3>
             <p class="typo-body-copy text-[#98A39B]">
@@ -1450,9 +1575,13 @@
         <!-- Audience 3 -->
         <article class="card-pad hud-box hud-box-interactive p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 typo-label-badge text-[#C8FF00] mb-3">
+            <div class="flex items-center justify-between gap-2 typo-label-badge text-[#C8FF00] mb-3.5">
               <span>// CREATOR PROFILE 03</span>
-              <span class="text-base">👥</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 border border-[#C8FF00]/35 bg-[#C8FF00]/10 text-[#C8FF00] shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </span>
             </div>
             <h3 class="typo-card-title text-white mb-2">FACELESS CHANNEL OPERATORS</h3>
             <p class="typo-body-copy text-[#98A39B]">
@@ -1467,9 +1596,14 @@
         <!-- Audience 4 -->
         <article class="card-pad hud-box hud-box-interactive p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 typo-label-badge text-[#C8FF00] mb-3">
+            <div class="flex items-center justify-between gap-2 typo-label-badge text-[#C8FF00] mb-3.5">
               <span>// CREATOR PROFILE 04</span>
-              <span class="text-base">💼</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 border border-[#C8FF00]/35 bg-[#C8FF00]/10 text-[#C8FF00] shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                  <rect x="2" y="7" width="20" height="14" rx="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M2 12h20" />
+                </svg>
+              </span>
             </div>
             <h3 class="typo-card-title text-white mb-2">AGENCIES &amp; FREELANCE EDITORS</h3>
             <p class="typo-body-copy text-[#98A39B]">
@@ -1482,11 +1616,16 @@
         </article>
 
         <!-- Audience 5 -->
-        <article class="card-pad hud-box hud-box-interactive p-5 sm:p-6 flex flex-col justify-between sm:col-span-2 lg:col-span-2 bg-[#141A18]">
+        <article class="card-pad hud-box hud-box-interactive hud-corner-accents p-5 sm:p-6 flex flex-col justify-between sm:col-span-2 lg:col-span-2 bg-[#141A18]">
           <div>
-            <div class="flex items-center justify-between gap-2 typo-label-badge text-[#C8FF00] mb-3">
+            <div class="flex items-center justify-between gap-2 typo-label-badge text-[#C8FF00] mb-3.5">
               <span>// CREATOR PROFILE 05</span>
-              <span class="text-base">🔒</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 border border-[#C8FF00]/45 bg-[#C8FF00]/12 text-[#C8FF00] shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+                </svg>
+              </span>
             </div>
             <h3 class="typo-card-title text-white mb-2">PRIVACY-CONSCIOUS CREATORS</h3>
             <p class="typo-body-copy text-[#98A39B]">
@@ -1517,7 +1656,7 @@
       </div>
 
       <!-- Tactical Comparison Grid -->
-      <div class="hud-box p-4 sm:p-8 bg-[#141816] border border-[#7A877F]">
+      <div class="hud-box hud-corner-accents p-4 sm:p-8 bg-[#141816]/95 border border-[#7A877F]/60">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
 
           <!-- Cloud Tools Column -->
@@ -1528,23 +1667,23 @@
             </div>
             <ul class="space-y-3 font-mono-code text-xs sm:text-sm text-[#98A39B]">
               <li class="flex items-start gap-2.5 p-3 bg-[#111312] border border-[#232B27]">
-                <span class="text-red-400 font-bold shrink-0">❌</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 border border-red-500/40 bg-red-950/45 text-red-400 font-bold text-[11px] shrink-0 mt-0.5" aria-hidden="true">✕</span>
                 <span>Pay $20 – $50 every single month on recurring subscriptions</span>
               </li>
               <li class="flex items-start gap-2.5 p-3 bg-[#111312] border border-[#232B27]">
-                <span class="text-red-400 font-bold shrink-0">❌</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 border border-red-500/40 bg-red-950/45 text-red-400 font-bold text-[11px] shrink-0 mt-0.5" aria-hidden="true">✕</span>
                 <span>Strict monthly minute limits, watermarks &amp; credit paywalls</span>
               </li>
               <li class="flex items-start gap-2.5 p-3 bg-[#111312] border border-[#232B27]">
-                <span class="text-red-400 font-bold shrink-0">❌</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 border border-red-500/40 bg-red-950/45 text-red-400 font-bold text-[11px] shrink-0 mt-0.5" aria-hidden="true">✕</span>
                 <span>Upload gigabytes of video to slow, remote cloud servers</span>
               </li>
               <li class="flex items-start gap-2.5 p-3 bg-[#111312] border border-[#232B27]">
-                <span class="text-red-400 font-bold shrink-0">❌</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 border border-red-500/40 bg-red-950/45 text-red-400 font-bold text-[11px] shrink-0 mt-0.5" aria-hidden="true">✕</span>
                 <span>Cloud outages, rendering server queues &amp; throttling</span>
               </li>
               <li class="flex items-start gap-2.5 p-3 bg-[#111312] border border-[#232B27]">
-                <span class="text-red-400 font-bold shrink-0">❌</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 border border-red-500/40 bg-red-950/45 text-red-400 font-bold text-[11px] shrink-0 mt-0.5" aria-hidden="true">✕</span>
                 <span>Video footage and private client data stored on third-party servers</span>
               </li>
             </ul>
@@ -1558,23 +1697,23 @@
             </div>
             <ul class="space-y-3 font-mono-code text-xs sm:text-sm text-[#D8E0DA]">
               <li class="flex items-start gap-2.5 p-3 bg-[#111312] border border-[#C8FF00]/30 shadow-[0_0_15px_rgba(200,255,0,0.06)]">
-                <span class="text-[#C8FF00] font-bold shrink-0">✅</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 border border-[#C8FF00]/50 bg-[#C8FF00]/15 text-[#C8FF00] font-bold text-[11px] shrink-0 mt-0.5" aria-hidden="true">✓</span>
                 <span><strong class="text-white">One-Time Purchase</strong> — Lifetime Access &amp; Zero Monthly Fees</span>
               </li>
               <li class="flex items-start gap-2.5 p-3 bg-[#111312] border border-[#C8FF00]/30 shadow-[0_0_15px_rgba(200,255,0,0.06)]">
-                <span class="text-[#C8FF00] font-bold shrink-0">✅</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 border border-[#C8FF00]/50 bg-[#C8FF00]/15 text-[#C8FF00] font-bold text-[11px] shrink-0 mt-0.5" aria-hidden="true">✓</span>
                 <span><strong class="text-white">Unlimited Videos &amp; Unlimited Exports</strong> — Zero minute caps or credit limits</span>
               </li>
               <li class="flex items-start gap-2.5 p-3 bg-[#111312] border border-[#C8FF00]/30 shadow-[0_0_15px_rgba(200,255,0,0.06)]">
-                <span class="text-[#C8FF00] font-bold shrink-0">✅</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 border border-[#C8FF00]/50 bg-[#C8FF00]/15 text-[#C8FF00] font-bold text-[11px] shrink-0 mt-0.5" aria-hidden="true">✓</span>
                 <span><strong class="text-white">100% Local Processing</strong> — Instant import, zero upload wait times</span>
               </li>
               <li class="flex items-start gap-2.5 p-3 bg-[#111312] border border-[#C8FF00]/30 shadow-[0_0_15px_rgba(200,255,0,0.06)]">
-                <span class="text-[#C8FF00] font-bold shrink-0">✅</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 border border-[#C8FF00]/50 bg-[#C8FF00]/15 text-[#C8FF00] font-bold text-[11px] shrink-0 mt-0.5" aria-hidden="true">✓</span>
                 <span><strong class="text-white">Works Completely Offline</strong> on your Windows machine with zero server queues</span>
               </li>
               <li class="flex items-start gap-2.5 p-3 bg-[#111312] border border-[#C8FF00]/30 shadow-[0_0_15px_rgba(200,255,0,0.06)]">
-                <span class="text-[#C8FF00] font-bold shrink-0">✅</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 border border-[#C8FF00]/50 bg-[#C8FF00]/15 text-[#C8FF00] font-bold text-[11px] shrink-0 mt-0.5" aria-hidden="true">✓</span>
                 <span><strong class="text-white">100% Privacy</strong> — Your footage and client files never leave your PC</span>
               </li>
             </ul>
@@ -1771,7 +1910,7 @@
       </div>
 
       <!-- Direct Download Bar inside Installation Section -->
-      <div class="sim-flex-col mt-6 sm:mt-8 hud-box p-5 sm:p-6 bg-[#141A18] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <div class="sim-flex-col mt-6 sm:mt-8 hud-box hud-corner-accents border-[#C8FF00]/40 p-5 sm:p-6 bg-[#141A18]/90 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <div class="space-y-1">
           <div class="typo-label-badge text-[#C8FF00]">// OFFICIAL NEXCLIP v1.0.0 PACKAGE LINK</div>
           <p class="typo-body-copy text-[#D8E0DA]">
@@ -1812,7 +1951,7 @@
       </div>
 
       <!-- Notched HUD Container -->
-      <div class="card-pad relative border border-[#7A877F] bg-[#161918] p-4 sm:p-8 lg:p-10 shadow-2xl">
+      <div class="card-pad hud-corner-accents relative border border-[#7A877F]/60 bg-[#161918]/95 backdrop-blur-sm p-4 sm:p-8 lg:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
 
         <!-- Top-Left Chamfer Cut -->
         <div class="absolute -top-[1px] -left-[1px] w-6 h-6 sm:w-7 sm:h-7 bg-[#111312] z-20 pointer-events-none"
@@ -2020,7 +2159,7 @@
 
       <div class="border-b border-[#2E3833] pb-5 sm:pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <div class="typo-label-badge text-[#C8FF00] mb-1.5">// 04 · ALL-NEW FLAGSHIP FEATURES</div>
+          <div class="typo-label-badge text-[#C8FF00] mb-1.5">// 06 · ALL-NEW FLAGSHIP FEATURES</div>
           <h2 class="typo-section-title text-white">
             FLAGSHIP CREATOR TOOLS IN NEXCLIP
           </h2>
@@ -2034,7 +2173,7 @@
       <div class="sim-stack-cols grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
 
         <!-- Module 01 (7 cols) -->
-        <div class="sim-col-full lg:col-span-7 card-pad hud-box p-5 sm:p-8 flex flex-col justify-between">
+        <div class="sim-col-full lg:col-span-7 card-pad hud-box hud-box-interactive p-5 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="typo-label-badge text-[#C8FF00] mb-2">MODULE 01 // HIGHLIGHT FINDER</div>
             <h3 class="typo-card-title text-white">
@@ -2054,28 +2193,28 @@
             <div class="grid grid-cols-12 gap-1 items-end h-14 pt-3">
               <div class="bg-[#2E3833] h-4"></div>
               <div class="bg-[#2E3833] h-6"></div>
-              <div class="bg-[#C8FF00] h-11 relative">
+              <div class="wave-bar-live bg-[#C8FF00] h-11 relative" style="animation-delay: 0s;">
                 <span class="absolute -top-4 left-0 text-[9px] text-[#C8FF00]">08:14</span>
               </div>
-              <div class="bg-[#C8FF00] h-9"></div>
+              <div class="wave-bar-live bg-[#C8FF00] h-9" style="animation-delay: 0.25s;"></div>
               <div class="bg-[#2E3833] h-5"></div>
               <div class="bg-[#2E3833] h-3"></div>
-              <div class="bg-[#C8FF00] h-10 relative">
+              <div class="wave-bar-live bg-[#C8FF00] h-10 relative" style="animation-delay: 0.55s;">
                 <span class="absolute -top-4 left-0 text-[9px] text-[#C8FF00]">24:50</span>
               </div>
               <div class="bg-[#2E3833] h-4"></div>
               <div class="bg-[#2E3833] h-6"></div>
-              <div class="bg-[#C8FF00] h-11 relative">
+              <div class="wave-bar-live bg-[#C8FF00] h-11 relative" style="animation-delay: 0.8s;">
                 <span class="absolute -top-4 right-0 text-[9px] text-[#C8FF00]">41:09</span>
               </div>
-              <div class="bg-[#C8FF00] h-8"></div>
+              <div class="wave-bar-live bg-[#C8FF00] h-8" style="animation-delay: 1.05s;"></div>
               <div class="bg-[#2E3833] h-4"></div>
             </div>
           </div>
         </div>
 
         <!-- Module 02 (5 cols) -->
-        <div class="sim-col-full lg:col-span-5 card-pad hud-box p-5 sm:p-8 flex flex-col justify-between bg-[#141A18]">
+        <div class="sim-col-full lg:col-span-5 card-pad hud-box hud-box-interactive p-5 sm:p-8 flex flex-col justify-between bg-[#141A18]">
           <div>
             <div class="typo-label-badge text-[#C8FF00] mb-2">MODULE 02 // MULTILINGUAL CAPTIONS</div>
             <h3 class="typo-card-title text-white">
@@ -2108,7 +2247,7 @@
       <div class="sim-stack-cols grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
 
         <!-- Module 03: Ambient Mirror Blur & Dual-Layer Reframe (5 cols) -->
-        <div class="sim-col-full lg:col-span-5 card-pad hud-box p-5 sm:p-8 flex flex-col justify-between">
+        <div class="sim-col-full lg:col-span-5 card-pad hud-box hud-box-interactive p-5 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="typo-label-badge text-[#C8FF00] mb-2">MODULE 03 // AMBIENT MIRROR BLUR</div>
             <h3 class="typo-card-title text-white">
@@ -2143,7 +2282,7 @@
         </div>
 
         <!-- Module 04: Interactive Cinematic Color Grading & Finishing Suite (7 cols) -->
-        <div class="sim-col-full lg:col-span-7 card-pad hud-box p-5 sm:p-8 flex flex-col justify-between">
+        <div class="sim-col-full lg:col-span-7 card-pad hud-box hud-box-interactive p-5 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="typo-label-badge text-[#C8FF00] mb-2">MODULE 04 // CINEMATIC COLOR GRADES &amp; FX</div>
             <h3 class="typo-card-title text-white">
@@ -2282,7 +2421,7 @@
     <section id="system-requirements" class="section-pad reveal-section max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
       <div class="border-b border-[#2E3833] pb-5 sm:pb-6 mb-7 sm:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <div class="typo-label-badge text-[#C8FF00] mb-1.5">// 05 · SPECIFICATIONS &amp; CUSTOMER ACCESS</div>
+          <div class="typo-label-badge text-[#C8FF00] mb-1.5">// 07 · SPECIFICATIONS &amp; CUSTOMER ACCESS</div>
           <h2 class="typo-section-title text-white">
             SYSTEM SPECIFICATIONS &amp; RECOMMENDATIONS
           </h2>
@@ -2295,7 +2434,7 @@
       <div class="sim-stack-cols grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
         <!-- Left: System Specifications Table Card (7 cols) -->
-        <div class="sim-col-full lg:col-span-7 card-pad hud-box p-5 sm:p-8 flex flex-col justify-between">
+        <div class="sim-col-full lg:col-span-7 card-pad hud-box hud-box-interactive p-5 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="typo-label-badge text-[#C8FF00]">// HARDWARE &amp; OS SPECIFICATIONS</span>
@@ -2336,7 +2475,7 @@
         </div>
 
         <!-- Right: Customer Access & Direct Download CTA Card (5 cols) -->
-        <div class="sim-col-full lg:col-span-5 card-pad hud-box p-5 sm:p-8 border-2 border-[#C8FF00] bg-gradient-pricing flex flex-col justify-between shadow-[0_0_35px_rgba(200,255,0,0.12)]">
+        <div class="sim-col-full lg:col-span-5 card-pad hud-box hud-corner-accents p-5 sm:p-8 border-2 border-[#C8FF00]/85 bg-gradient-pricing flex flex-col justify-between shadow-[0_0_45px_rgba(200,255,0,0.14)] backdrop-blur-sm">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="px-2.5 py-0.5 bg-[#C8FF00] text-[#111312] font-mono-code text-[10px] font-bold uppercase">WHOP LIFETIME EDITION</span>
@@ -2348,7 +2487,7 @@
             </h3>
 
             <div class="mt-3">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#161E19] border border-[#C8FF00]/60 text-[#C8FF00] font-mono-code text-[10px] sm:text-[11px] font-bold tracking-[0.06em] uppercase">
+              <span class="offer-tag-glow inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#161E19]/90 border border-[#C8FF00]/75 text-[#C8FF00] font-mono-code text-[10px] sm:text-[11px] font-bold tracking-[0.06em] uppercase">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF00] shrink-0 animate-pulse"></span>
                 <span>EXCLUSIVE OFFER · NEXCLIP FOR $1 LIFETIME!</span>
               </span>
@@ -2414,7 +2553,7 @@
          ========================================== -->
     <section id="faq" class="section-pad reveal-section max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
       <div class="text-center mb-8 sm:mb-12">
-        <div class="typo-label-badge text-[#C8FF00] mb-2">// 06 · FREQUENTLY ASKED QUESTIONS</div>
+        <div class="typo-label-badge text-[#C8FF00] mb-2">// 08 · FREQUENTLY ASKED QUESTIONS</div>
         <h2 class="typo-section-title text-white">
           FREQUENTLY ASKED QUESTIONS
         </h2>
@@ -2514,11 +2653,12 @@
             <ul class="space-y-2 text-xs font-tech-wide text-[#98A39B]">
               <li><a href="#target-audience" class="hover:text-[#C8FF00] transition-colors inline-block py-0.5">01 · Who It's For</a></li>
               <li><a href="#why-cliplab" class="hover:text-[#C8FF00] transition-colors inline-block py-0.5">02 · Why NEXCLIP</a></li>
-              <li><a href="#features" class="hover:text-[#C8FF00] transition-colors inline-block py-0.5">03 · Flagship Features</a></li>
+              <li><a href="#package-contents" class="hover:text-[#C8FF00] transition-colors inline-block py-0.5">03 · Package Contents</a></li>
               <li><a href="#installation-guide" class="hover:text-[#C8FF00] transition-colors inline-block py-0.5">04 · How It Works</a></li>
-              <li><a href="#package-contents" class="hover:text-[#C8FF00] transition-colors inline-block py-0.5">05 · Package Contents</a></li>
-              <li><a href="#system-requirements" class="hover:text-[#C8FF00] transition-colors inline-block py-0.5">06 · System Specs</a></li>
-              <li><a href="#faq" class="hover:text-[#C8FF00] transition-colors inline-block py-0.5">07 · FAQ</a></li>
+              <li><a href="#product-demo" class="hover:text-[#C8FF00] transition-colors inline-block py-0.5">05 · Studio Workspace</a></li>
+              <li><a href="#features" class="hover:text-[#C8FF00] transition-colors inline-block py-0.5">06 · Flagship Features</a></li>
+              <li><a href="#system-requirements" class="hover:text-[#C8FF00] transition-colors inline-block py-0.5">07 · System Specs</a></li>
+              <li><a href="#faq" class="hover:text-[#C8FF00] transition-colors inline-block py-0.5">08 · FAQ</a></li>
             </ul>
           </div>
 
@@ -2996,6 +3136,34 @@
           }
         });
       });
+
+      // Scroll-Reveal Entrance Motion (with Reduced-Motion & Fallback Safety)
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealSections = document.querySelectorAll('.reveal-section');
+      if (!prefersReducedMotion && 'IntersectionObserver' in window && revealSections.length > 0) {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('reveal-pending');
+              entry.target.classList.add('reveal-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.06,
+          rootMargin: '0px 0px -36px 0px'
+        });
+
+        revealSections.forEach(function (section) {
+          const rect = section.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.92) {
+            section.classList.add('reveal-pending');
+            revealObserver.observe(section);
+          } else {
+            section.classList.add('reveal-visible');
+          }
+        });
+      }
 
     })();
   </script>
